@@ -1,0 +1,8 @@
+def test_amazon_login_validation(page:Page):
+    page.goto("https://www.amazon.in/")
+    page.locator(".nav-line-2", has_text="Account & Lists").click()
+    page.get_by_label("Enter mobile number or email").fill(value="enter email id")
+    page.get_by_role("button", name="Continue").click()
+    page.get_by_label("Password").fill("Enter invalid password")
+    page.get_by_role("button", name="Sign in").click()
+    expect(page.get_by_text("Your password is Incorrect")).to_be_visible()
